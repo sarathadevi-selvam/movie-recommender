@@ -1,0 +1,40 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DATA_DIR: ${DATA_DIR}
+      OLLAMA_API_HOST: ${OLLAMA_API_HOST}
+      OLLAMA_API_KEY: ${OLLAMA_API_KEY}
+      HUGGINGFACE_API_KEY: ${HUGGINGFACE_API_KEY}
+    volumes:
+      - files-data:/data
+    ports:
+      - 9000:9000
+    networks:
+      - net
+
+  db:
+    image: ghcr.io/chroma-core/chroma:latest
+    environment:
+      - IS_PERSISTENT=TRUE
+    volumes:
+      # Default configuration for persist_directory in chromadb/config.py
+      # Currently it's located in "/chroma/chroma/"
+      - chroma-data:/chroma/chroma/
+    ports:
+      - 8000:8000
+    networks:
+      - net
+
+volumes:
+  chroma-data:
+    driver: local
+  files-data:
+
+networks:
+  net:
+    driver: bridge

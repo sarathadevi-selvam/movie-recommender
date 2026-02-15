@@ -1,0 +1,15 @@
+pandas
+numpy
+transformers
+matplotlib
+seaborn
+Langchain-openai
+langchain-community
+langchain-chroma
+langchain_ollama
+langchain-huggingface
+kagglehub
+torch
+fastapi[standard]
+pytest
+python-dotenv
